@@ -3,7 +3,7 @@ package erros.checadas.exercicioUm;
 public class CatracaAcademia {
 
     static void liberarPorPlano(String plano){
-        if (plano != "MENSAL" && plano != "ANUAL"){
+        if (!plano.equals("MENSAL") && !plano.equals("ANUAL")){
             throw new IllegalArgumentException("Plano nao reconhecido: " + plano);
         }
         System.out.println("Catraca liberada - plano " + plano);
