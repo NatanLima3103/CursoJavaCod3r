@@ -2,9 +2,9 @@ package erros.trycatch.exercicioDez;
 
 public class Locacao {
 
-    String placa;
-    int dias;
-    double valorDiaria;
+    private String placa;
+    private int dias;
+    private double valorDiaria;
 
     public Locacao(String placa, int dias, double valorDiaria){
         this.placa = placa;
