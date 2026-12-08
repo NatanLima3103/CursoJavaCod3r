@@ -56,4 +56,8 @@ public class CampoTeste {
         boolean resultado = campo.adicionarVizinho(vizinho);
         assertFalse(resultado);
     }
+
+    void testeAlternarMarcacao() {
+
+    }
 }
