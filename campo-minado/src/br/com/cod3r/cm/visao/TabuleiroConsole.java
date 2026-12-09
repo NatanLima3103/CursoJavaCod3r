@@ -6,12 +6,13 @@ import br.com.cod3r.cm.modelo.Tabuleiro;
 
 import java.util.Arrays;
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class TabuleiroConsole {
 
     private Tabuleiro tabuleiro;
-    public Scanner entrada = new Scanner(System.in);
+    private Scanner entrada = new Scanner(System.in);
 
     public TabuleiroConsole(Tabuleiro tabuleiro) {
         this.tabuleiro = tabuleiro;
@@ -19,15 +20,14 @@ public class TabuleiroConsole {
         executarJogo();
     }
 
-    public void executarJogo() {
+    private void executarJogo() {
         try {
             boolean continuar = true;
 
             while (continuar) {
                 cicloDoJogo();
 
-                System.out.println("Outra partida? (s/n) ");
-                String resposta = entrada.nextLine();
+                String resposta = capturarValorDigitado("Outra partida? (s/n) ");
 
                 if ("n".equalsIgnoreCase(resposta)) {
                     continuar = false;
@@ -46,20 +46,27 @@ public class TabuleiroConsole {
         try {
 
             while (!tabuleiro.objetivoAlcancado()) {
-                System.out.println(tabuleiro);
 
-                String digitado = capturarValorDigitado("Digite (x, y): ");
+                try {
+                    System.out.println(tabuleiro);
 
-                Iterator<Integer> xy = Arrays.stream(digitado.split(","))
-                        .map(e -> Integer.parseInt(e.trim()))
-                        .iterator();
+                    String digitado = capturarValorDigitado("Digite (x, y): ");
 
-                digitado = capturarValorDigitado("1 - Abrir ou 2 - (Des)Marcar");
+                    Iterator<Integer> xy = Arrays.stream(digitado.split(","))
+                            .map(e -> Integer.parseInt(e.trim()))
+                            .iterator();
 
-                if ("1".equals(digitado)) {
-                    tabuleiro.abrir(xy.next(), xy.next());
-                } else if ("2".equals(digitado)) {
-                    tabuleiro.alterarMarcacao(xy.next(), xy.next());
+                    digitado = capturarValorDigitado("1 - Abrir ou 2 - (Des)Marcar: ");
+
+                    if ("1".equals(digitado)) {
+                        tabuleiro.abrir(xy.next(), xy.next());
+                    } else if ("2".equals(digitado)) {
+                        tabuleiro.alterarMarcacao(xy.next(), xy.next());
+                    } else {
+                        System.out.println("Opção inválida! Escolha 1 ou 2.");
+                    }
+                } catch (NumberFormatException | NoSuchElementException e){
+                    System.out.println("Valor inválido! Use o formato x, y com números. Ex: 3, 3");
                 }
             }
 
@@ -73,6 +80,11 @@ public class TabuleiroConsole {
 
     private String capturarValorDigitado(String texto) {
         System.out.print(texto);
+
+        if (!entrada.hasNextLine()) {
+            throw new SairException();
+        }
+
         String digitado = entrada.nextLine();
 
         if ("Sair".equalsIgnoreCase(digitado)) {

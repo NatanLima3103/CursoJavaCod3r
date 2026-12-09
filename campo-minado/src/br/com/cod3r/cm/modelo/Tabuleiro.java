@@ -19,6 +19,10 @@ public class Tabuleiro {
         this.colunas = colunas;
         this.minas = minas;
 
+        if (minas >= linhas * colunas) {
+            throw new IllegalArgumentException("Minas deve ser menor que linhas * colunas");
+        }
+
         gerarCampos();
         associarVizinhos();
         sortearMinas();

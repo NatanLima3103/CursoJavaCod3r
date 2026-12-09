@@ -113,7 +113,8 @@ public class Campo {
         minado = false;
         marcado = false;
     }
-    
+
+    @Override
     public String toString() {
         if (marcado) {
             return "x";
