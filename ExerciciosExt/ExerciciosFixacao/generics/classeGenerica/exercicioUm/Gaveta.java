@@ -1,4 +1,4 @@
-package generics.exercicioUm;
+package generics.classeGenerica.exercicioUm;
 
 public class Gaveta {
 

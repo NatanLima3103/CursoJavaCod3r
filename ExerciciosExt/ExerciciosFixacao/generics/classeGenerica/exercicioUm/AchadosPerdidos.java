@@ -1,8 +1,4 @@
-package generics.exercicioUm;
-
-import stream.minmax.exercicioTres.Guitarra;
-
-import java.io.OutputStream;
+package generics.classeGenerica.exercicioUm;
 
 public class AchadosPerdidos {
 
