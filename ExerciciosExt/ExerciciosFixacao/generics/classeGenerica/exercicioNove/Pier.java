@@ -12,7 +12,7 @@ public class Pier<T> {
         this.vagas = vagas;
     }
 
-    public void atracar(T item) throws Exception{
+    public void atracar(T item) throws PierLotadoException{
         if (atracados.size() == vagas) {
             throw new PierLotadoException("Pier lotado", vagas);
         } else {
