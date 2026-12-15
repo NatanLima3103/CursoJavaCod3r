@@ -16,22 +16,22 @@ public class Hospital {
         tarde.add("Dr. Caio");
         tarde.add("Dra. Rute");
 
-        List<String> plataoDia = Colecoes.juntar(manha, tarde);
+        List<String> plantaoDia = Colecoes.juntar(manha, tarde);
 
-        System.out.println("Plantao do dia: " + plataoDia);
+        System.out.println("Plantao do dia: " + plantaoDia);
 
         System.out.println("Turnos do Dr. Caio: " +
-                Colecoes.contar(plataoDia, "Dr. Caio"));
+                Colecoes.contar(plantaoDia, "Dr. Caio"));
 
         System.out.println("Manha continua com: " + manha.size() + " medicos");
 
         List<Integer> salasUti = Colecoes.repetir(7, 3);
         System.out.println("Salas da UTI: " + salasUti);
 
-        List<Integer> salasExtra = new ArrayList<>();
-        salasExtra.add(9);
+        List<Integer> salasExtras = new ArrayList<>();
+        salasExtras.add(9);
 
-        List<Integer> todasSalas = Colecoes.juntar(salasUti, salasExtra);
+        List<Integer> todasSalas = Colecoes.juntar(salasUti, salasExtras);
 
         System.out.println("Todas as salas: " + todasSalas);
 
